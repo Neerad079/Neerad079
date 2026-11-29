@@ -1,138 +1,52 @@
 #!/usr/bin/env python3
-"""Fetch live GitHub metrics for Neerad079 and render dark/light telemetry SVGs."""
+"""Fetch GitHub contribution calendar and render monochrome 3D isometric skyline (assets/activity.svg)."""
 
 from __future__ import annotations
 
 import json
 import os
-import urllib.error
+import re
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "assets"
 
-SANS_FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif"
-MONO_FONT = "'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
+SANS = "'Helvetica Neue', Helvetica, Inter, 'Segoe UI', Arial, sans-serif"
+MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
 
-THEMES = {
-    "dark": {
-        "bg_card": "#0e0e13",
-        "bg_elevated": "#14141c",
-        "border": "#22222e",
-        "border_hi": "#323244",
-        "text_primary": "#ffffff",
-        "text_secondary": "#d1d5db",
-        "text_muted": "#8b929e",
-        "text_subtle": "#5c6370",
-        "accent_red": "#f9452d",
-        "accent_lime": "#c7ff97",
-        "accent_cyan": "#38bdf8",
-        "accent_amber": "#f59e0b",
-    },
-    "light": {
-        "bg_card": "#ffffff",
-        "bg_elevated": "#f3f4f6",
-        "border": "#e2e4e9",
-        "border_hi": "#cbd0d8",
-        "text_primary": "#0b0c10",
-        "text_secondary": "#374151",
-        "text_muted": "#5b6270",
-        "text_subtle": "#8b929e",
-        "accent_red": "#e0351d",
-        "accent_lime": "#16a34a",
-        "accent_cyan": "#0284c7",
-        "accent_amber": "#d97706",
-    },
+LEVEL_MAP = {
+    "NONE": 0,
+    "FIRST_QUARTILE": 1,
+    "SECOND_QUARTILE": 2,
+    "THIRD_QUARTILE": 3,
+    "FOURTH_QUARTILE": 4,
 }
 
-LANG_COLORS = {
-    "Java": "#f9452d",
-    "JavaScript": "#f59e0b",
-    "TypeScript": "#38bdf8",
-    "CSS": "#a855f7",
-    "HTML": "#fb7185",
-    "Python": "#c7ff97",
-    "Dockerfile": "#0ea5e9",
-    "Shell": "#10b981",
-    "C++": "#6366f1",
-    "C": "#64748b",
-}
-FALLBACK_PALETTE = ["#f9452d", "#38bdf8", "#c7ff97", "#f59e0b", "#a855f7", "#64748b"]
+TOP_COLORS = ["#151515", "#3a3a3a", "#6e6e6e", "#b0b0b0", "#f2f2f2"]
+HEIGHTS = [2.0, 14.0, 26.0, 40.0, 56.0]
 
 
-def http_json(url: str, token: str | None = None, payload: dict | None = None) -> dict | list:
-    headers = {
-        "User-Agent": "Neerad079-Profile-Telemetry/1.0",
-        "Accept": "application/vnd.github+json",
-    }
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-
-    data = json.dumps(payload).encode("utf-8") if payload is not None else None
-    req = urllib.request.Request(url, data=data, headers=headers, method="POST" if data else "GET")
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+def shade_grey(hex_color: str, factor: float) -> str:
+    v = int(hex_color[1:3], 16)
+    nv = max(0, min(255, round(v * factor)))
+    return f"#{nv:02x}{nv:02x}{nv:02x}"
 
 
-def compute_streaks(weeks: list[dict]) -> tuple[int, int]:
-    days: list[tuple[str, int]] = []
-    for week in weeks:
-        for d in week.get("contributionDays", []):
-            days.append((d["date"], int(d["contributionCount"])))
-    days.sort(key=lambda x: x[0])
-
-    longest = 0
-    running = 0
-    for _, count in days:
-        if count > 0:
-            running += 1
-            if running > longest:
-                longest = running
-        else:
-            running = 0
-
-    current = 0
-    if days:
-        idx = len(days) - 1
-        # Allow today (last element) to be 0 if day isn't finished yet
-        if days[idx][1] == 0 and idx > 0:
-            idx -= 1
-        while idx >= 0 and days[idx][1] > 0:
-            current += 1
-            idx -= 1
-    return current, longest
-
-
-def fetch_graphql(username: str, token: str) -> dict:
+def fetch_graphql(username: str, token: str) -> tuple[int, list[tuple[date, int]]]:
     query = """
     query($login: String!) {
       user(login: $login) {
-        repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
-          totalCount
-          nodes {
-            name
-            stargazerCount
-            pushedAt
-            languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
-              edges {
-                size
-                node { name color }
-              }
-            }
-          }
-        }
         contributionsCollection {
-          totalCommitContributions
-          restrictedContributionsCount
           contributionCalendar {
             totalContributions
             weeks {
               contributionDays {
-                contributionCount
                 date
+                contributionCount
+                contributionLevel
               }
             }
           }
@@ -140,192 +54,211 @@ def fetch_graphql(username: str, token: str) -> dict:
       }
     }
     """
-    res = http_json(
+    req = urllib.request.Request(
         "https://api.github.com/graphql",
-        token=token,
-        payload={"query": query, "variables": {"login": username}},
+        data=json.dumps({"query": query, "variables": {"login": username}}).encode("utf-8"),
+        headers={
+            "User-Agent": "Neerad079-Skyline/2.0",
+            "Accept": "application/vnd.github+json",
+            "Authorization": f"Bearer {token}",
+        },
+        method="POST",
     )
-    if "errors" in res:
-        raise RuntimeError(f"GraphQL errors: {res['errors']}")
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    if "errors" in data:
+        raise RuntimeError(f"GraphQL error: {data['errors']}")
 
-    user = res["data"]["user"]
-    repos = user["repositories"]["nodes"]
-    public_repos = int(user["repositories"]["totalCount"])
-    total_stars = sum(int(r["stargazerCount"]) for r in repos)
-
-    lang_bytes: dict[str, int] = {}
-    for r in repos:
-        for edge in r["languages"]["edges"]:
-            name = edge["node"]["name"]
-            lang_bytes[name] = lang_bytes.get(name, 0) + int(edge["size"])
-
-    cc = user["contributionsCollection"]
-    cal = cc["contributionCalendar"]
-    yearly_contribs = int(cal["totalContributions"])
-    current_streak, longest_streak = compute_streaks(cal["weeks"])
-
-    return {
-        "mode": "graphql",
-        "public_repos": public_repos,
-        "total_stars": total_stars,
-        "yearly_contribs": yearly_contribs,
-        "current_streak": current_streak,
-        "longest_streak": longest_streak,
-        "lang_bytes": lang_bytes,
-    }
+    cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    total = int(cal["totalContributions"])
+    days: list[tuple[date, int]] = []
+    for week in cal["weeks"]:
+        for day in week["contributionDays"]:
+            d_obj = date.fromisoformat(day["date"])
+            lvl = LEVEL_MAP.get(day["contributionLevel"], 0)
+            days.append((d_obj, lvl))
+    if not days:
+        raise RuntimeError("GraphQL returned zero contribution days.")
+    return total, days
 
 
-def fetch_rest(username: str) -> dict:
-    user = http_json(f"https://api.github.com/users/{username}")
-    repos = http_json(f"https://api.github.com/users/{username}/repos?per_page=100&sort=updated")
+def fetch_contributions_html(username: str) -> tuple[int, list[tuple[date, int]], bool]:
+    req = urllib.request.Request(
+        f"https://github.com/users/{username}/contributions",
+        headers={"User-Agent": "Mozilla/5.0"},
+        method="GET",
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        html = resp.read().decode("utf-8", errors="replace")
 
-    owned = [r for r in repos if not r.get("fork")]
-    public_repos = int(user.get("public_repos", len(owned)))
-    total_stars = sum(int(r.get("stargazers_count", 0)) for r in owned)
+    days: list[tuple[date, int]] = []
+    for td_tag in re.findall(r"<td\b[^>]*>", html, flags=re.IGNORECASE):
+        m_date = re.search(r'data-date="(\d{4}-\d{2}-\d{2})"', td_tag)
+        m_lvl = re.search(r'data-level="(\d)"', td_tag)
+        if m_date and m_lvl:
+            days.append((date.fromisoformat(m_date.group(1)), int(m_lvl.group(1))))
 
-    current_year = str(datetime.now(timezone.utc).year)
-    active_year = sum(1 for r in owned if str(r.get("pushed_at", "")).startswith(current_year))
+    if not days:
+        raise RuntimeError("Failed to parse contribution calendar days from GitHub HTML.")
 
-    lang_bytes: dict[str, int] = {}
-    rate_limited = False
-    for r in owned:
-        if not rate_limited:
-            try:
-                langs = http_json(r["languages_url"])
-                if isinstance(langs, dict):
-                    for lname, lbytes in langs.items():
-                        lang_bytes[lname] = lang_bytes.get(lname, 0) + int(lbytes)
-                    continue
-            except urllib.error.HTTPError as err:
-                if err.code in (403, 429):
-                    rate_limited = True
-            except Exception:
-                pass
-        primary = r.get("language")
-        if primary:
-            lang_bytes[primary] = lang_bytes.get(primary, 0) + 10000
-
-    return {
-        "mode": "rest",
-        "public_repos": public_repos,
-        "total_stars": total_stars,
-        "active_year": active_year,
-        "lang_bytes": lang_bytes,
-    }
-
-
-def build_stats_svg(t: dict, mode: str, username: str, metrics: dict) -> str:
-    w, h = 880, 224
-    lang_bytes: dict[str, int] = metrics["lang_bytes"]
-    total_bytes = sum(lang_bytes.values()) or 1
-
-    sorted_langs = sorted(lang_bytes.items(), key=lambda x: x[1], reverse=True)
-    top = sorted_langs[:5]
-    rest_sum = sum(v for _, v in sorted_langs[5:])
-    if rest_sum > 0:
-        top.append(("Other", rest_sum))
-
-    lang_items = []
-    for idx, (name, val) in enumerate(top):
-        pct = (val / total_bytes) * 100.0
-        color = LANG_COLORS.get(name, FALLBACK_PALETTE[idx % len(FALLBACK_PALETTE)])
-        if mode == "light" and color == "#c7ff97":
-            color = "#16a34a"
-        lang_items.append((name, pct, color))
-
-    primary_lang = lang_items[0][0] if lang_items else "Java"
-
-    if metrics["mode"] == "graphql":
-        tiles = [
-            ("PUBLIC REPOS", str(metrics["public_repos"]), t["accent_cyan"]),
-            ("YEARLY CONTRIBS", str(metrics["yearly_contribs"]), t["accent_lime"]),
-            ("TOTAL STARS", str(metrics["total_stars"]), t["accent_amber"]),
-            ("LONGEST STREAK", f"{metrics['longest_streak']}d", t["accent_red"]),
-        ]
+    m_total = re.search(r"([\d,]+)\s+contributions\s+in the last year", html)
+    if m_total:
+        total = int(m_total.group(1).replace(",", ""))
+        has_exact_total = True
     else:
-        tiles = [
-            ("PUBLIC REPOS", str(metrics["public_repos"]), t["accent_cyan"]),
-            ("ACTIVE IN 2026", str(metrics["active_year"]), t["accent_lime"]),
-            ("TOTAL STARS", str(metrics["total_stars"]), t["accent_amber"]),
-            ("PRIMARY LANG", primary_lang, t["accent_red"]),
-        ]
+        total = sum(1 for _, lvl in days if lvl > 0)
+        has_exact_total = False
 
-    # Left card: 2x2 stat tiles
-    tile_svgs = []
-    tile_coords = [(20, 56), (212, 56), (20, 128), (212, 128)]
-    for (tx, ty), (label, val, acc) in zip(tile_coords, tiles):
-        tile_svgs.append(
-            f'  <rect x="{tx}" y="{ty}" width="182" height="60" rx="10" fill="{t["bg_elevated"]}" stroke="{t["border_hi"]}" stroke-width="1.1"/>\n'
-            f'  <rect x="{tx}" y="{ty + 12}" width="3" height="36" rx="1.5" fill="{acc}"/>\n'
-            f'  <text x="{tx + 14}" y="{ty + 21}" fill="{t["text_muted"]}" font-family="{MONO_FONT}" font-size="9.5" font-weight="700" letter-spacing="0.8">{escape(label)}</text>\n'
-            f'  <text x="{tx + 14}" y="{ty + 47}" fill="{t["text_primary"]}" font-family="{SANS_FONT}" font-size="22" font-weight="800">{escape(val)}</text>'
+    return total, days, has_exact_total
+
+
+def compute_stats(days: list[tuple[date, int]]) -> tuple[int, int, int]:
+    active_days = sum(1 for _, lvl in days if lvl > 0)
+
+    longest = 0
+    running = 0
+    for _, lvl in days:
+        if lvl > 0:
+            running += 1
+            if running > longest:
+                longest = running
+        else:
+            running = 0
+
+    current = 0
+    idx = len(days) - 1
+    if idx >= 0 and days[idx][1] == 0 and idx > 0:
+        idx -= 1
+    while idx >= 0 and days[idx][1] > 0:
+        current += 1
+        idx -= 1
+
+    return active_days, longest, current
+
+
+def pts_str(coords: list[tuple[float, float]]) -> str:
+    return " ".join(f"{x:.1f},{y:.1f}" for x, y in coords)
+
+
+def build_skyline_svg(username: str, total: int, days: list[tuple[date, int]], total_label: str) -> str:
+    w, h = 1200, 440
+    days_sorted = sorted(days, key=lambda x: x[0])
+    active_days, longest_streak, current_streak = compute_stats(days_sorted)
+
+    first_d = days_sorted[0][0]
+    # Sunday = 0
+    first_sunday = first_d - timedelta(days=(first_d.weekday() + 1) % 7)
+
+    ux, uy = 14.4, 4.2
+    vx, vy = -9.2, 7.6
+    fill_frac = 0.82
+
+    # Compute raw coordinates first to verify/adjust clamp within x:[300..1185], y:[20..425]
+    raw_items: list[tuple[int, int, int]] = []
+    for d_obj, lvl in days_sorted:
+        week_idx = (d_obj - first_sunday).days // 7
+        day_idx = (d_obj.weekday() + 1) % 7
+        raw_items.append((week_idx, day_idx, max(0, min(4, lvl))))
+
+    max_w = max(item[0] for item in raw_items)
+    ox, oy = 380.0, 110.0
+
+    # Ensure rightmost point <= 1185 and leftmost >= 300
+    rightmost = ox + (max_w + fill_frac) * ux
+    if rightmost > 1185.0:
+        ox -= (rightmost - 1185.0)
+    leftmost = ox - 6 * abs(vx)
+    if leftmost < 300.0:
+        ox += (300.0 - leftmost)
+
+    # Ensure highest top >= 20 and lowest bottom <= 425
+    topmost = oy - max(HEIGHTS)
+    if topmost < 20.0:
+        oy += (20.0 - topmost)
+    bottommost = oy + (max_w + fill_frac) * uy + (6 + fill_frac) * vy
+    if bottommost > 425.0:
+        oy -= (bottommost - 425.0)
+
+    # Back-to-front painter order: sort by (w + d, d) ascending
+    raw_items.sort(key=lambda item: (item[0] + item[1], item[1]))
+
+    bars_svg: list[str] = []
+    denom_w = max(1, max_w)
+    for week_idx, day_idx, lvl in raw_items:
+        bx = ox + week_idx * ux + day_idx * vx
+        by = oy + week_idx * uy + day_idx * vy
+
+        p0 = (bx, by)
+        p1 = (bx + fill_frac * ux, by + fill_frac * uy)
+        p2 = (bx + fill_frac * ux + fill_frac * vx, by + fill_frac * uy + fill_frac * vy)
+        p3 = (bx + fill_frac * vx, by + fill_frac * vy)
+
+        top_col = TOP_COLORS[lvl]
+        if lvl == 0:
+            bars_svg.append(f'  <polygon points="{pts_str([p0, p1, p2, p3])}" fill="{top_col}"/>')
+            continue
+
+        bh = HEIGHTS[lvl]
+        t0 = (p0[0], p0[1] - bh)
+        t1 = (p1[0], p1[1] - bh)
+        t2 = (p2[0], p2[1] - bh)
+        t3 = (p3[0], p3[1] - bh)
+
+        front_col = shade_grey(top_col, 0.62)
+        right_col = shade_grey(top_col, 0.42)
+
+        delay = max(0.01, min(0.85, round(0.6 * week_idx / denom_w, 3)))
+        kt = f"0;{delay};1"
+
+        # Final and flat (h=0) polygons
+        final_front = pts_str([p3, p2, t2, t3])
+        flat_front = pts_str([p3, p2, p2, p3])
+
+        final_right = pts_str([p1, p2, t2, t1])
+        flat_right = pts_str([p1, p2, p2, p1])
+
+        final_top = pts_str([t0, t1, t2, t3])
+        flat_top = pts_str([p0, p1, p2, p3])
+
+        bars_svg.append(
+            f'  <polygon points="{final_front}" fill="{front_col}">'
+            f'<animate attributeName="points" values="{flat_front};{flat_front};{final_front}" keyTimes="{kt}" dur="2.4s" fill="freeze" begin="0s"/>'
+            f"</polygon>"
+        )
+        bars_svg.append(
+            f'  <polygon points="{final_right}" fill="{right_col}">'
+            f'<animate attributeName="points" values="{flat_right};{flat_right};{final_right}" keyTimes="{kt}" dur="2.4s" fill="freeze" begin="0s"/>'
+            f"</polygon>"
+        )
+        bars_svg.append(
+            f'  <polygon points="{final_top}" fill="{top_col}">'
+            f'<animate attributeName="points" values="{flat_top};{flat_top};{final_top}" keyTimes="{kt}" dur="2.4s" fill="freeze" begin="0s"/>'
+            f"</polygon>"
         )
 
-    # Right card: Segmented bar + 2-col legend
-    bar_x, bar_y, bar_w, bar_h = 454, 62, 402, 14
-    bar_segments = []
-    cur_x = float(bar_x)
-    for idx, (name, pct, color) in enumerate(lang_items):
-        seg_w = (pct / 100.0) * bar_w
-        if idx == len(lang_items) - 1:
-            seg_w = (bar_x + bar_w) - cur_x
-        bar_segments.append(
-            f'  <rect x="{cur_x:.2f}" y="{bar_y}" width="{max(seg_w, 2.0):.2f}" height="{bar_h}" fill="{color}"/>'
-        )
-        cur_x += seg_w
+    synced = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
-    legend_svgs = []
-    for idx, (name, pct, color) in enumerate(lang_items):
-        col = idx % 2
-        row = idx // 2
-        lx = 456 + col * 204
-        ly = 104 + row * 32
-        legend_svgs.append(
-            f'  <circle cx="{lx + 5}" cy="{ly}" r="5" fill="{color}"/>\n'
-            f'  <text x="{lx + 18}" y="{ly + 4}" fill="{t["text_primary"]}" font-family="{MONO_FONT}" font-size="11.5" font-weight="700">{escape(name)}</text>\n'
-            f'  <text x="{lx + 182}" y="{ly + 4}" text-anchor="end" fill="{t["text_muted"]}" font-family="{MONO_FONT}" font-size="11">{pct:.1f}%</text>'
-        )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" role="img" aria-label="3D isometric contribution skyline for {escape(username)}: {total} contributions in the last 12 months">
+  <title>3D isometric contribution skyline for {escape(username)}</title>
+  <rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="16" fill="#000000" stroke="#1f1f1f"/>
 
-    synced = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
+  <!-- Left telemetry column -->
+  <text x="40" y="60" fill="#5e5e5e" font-family="{MONO}" font-size="11" letter-spacing="2.5">{escape(total_label)}</text>
+  <text x="40" y="140" fill="#f5f5f5" font-family="{SANS}" font-size="64" font-weight="200">{total}</text>
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" role="img">
-  <defs>
-    <clipPath id="lang-bar-clip-{mode}">
-      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="7"/>
-    </clipPath>
-    <linearGradient id="bar-sheen-{mode}" x1="-30%" y1="0%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-      <animate attributeName="x1" values="-30%;130%" dur="4.6s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="0%;160%" dur="4.6s" repeatCount="indefinite"/>
-    </linearGradient>
-  </defs>
+  <text x="40" y="200" fill="#5e5e5e" font-family="{MONO}" font-size="10.5" letter-spacing="2">LONGEST STREAK</text>
+  <text x="40" y="224" fill="#ededed" font-family="{SANS}" font-size="22" font-weight="300">{longest_streak} days</text>
 
-  <!-- Left Card: Live Telemetry -->
-  <rect x="1" y="1" width="414" height="{h - 2}" rx="14" fill="{t["bg_card"]}" stroke="{t["border"]}" stroke-width="1.4"/>
-  <circle cx="24" cy="27" r="4" fill="{t["accent_lime"]}">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
-  </circle>
-  <text x="36" y="31" fill="{t["text_muted"]}" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.9">LIVE TELEMETRY // @{escape(username.upper())}</text>
-{chr(10).join(tile_svgs)}
-  <text x="22" y="207" fill="{t["text_subtle"]}" font-family="{MONO_FONT}" font-size="9.5">SYNCED {escape(synced)}</text>
-  <text x="394" y="207" text-anchor="end" fill="{t["text_subtle"]}" font-family="{MONO_FONT}" font-size="9.5">SELF-HOSTED SVG</text>
+  <text x="40" y="252" fill="#5e5e5e" font-family="{MONO}" font-size="10.5" letter-spacing="2">CURRENT STREAK</text>
+  <text x="40" y="276" fill="#ededed" font-family="{SANS}" font-size="22" font-weight="300">{current_streak} days</text>
 
-  <!-- Right Card: Language Distribution -->
-  <rect x="431" y="1" width="448" height="{h - 2}" rx="14" fill="{t["bg_card"]}" stroke="{t["border"]}" stroke-width="1.4"/>
-  <circle cx="454" cy="27" r="4" fill="{t["accent_cyan"]}"/>
-  <text x="466" y="31" fill="{t["text_muted"]}" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.9">LANGUAGE DISTRIBUTION // OWNED REPOS</text>
+  <text x="40" y="304" fill="#5e5e5e" font-family="{MONO}" font-size="10.5" letter-spacing="2">ACTIVE DAYS</text>
+  <text x="40" y="328" fill="#ededed" font-family="{SANS}" font-size="22" font-weight="300">{active_days} days</text>
 
-  <g clip-path="url(#lang-bar-clip-{mode})">
-{chr(10).join(bar_segments)}
-    <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" fill="url(#bar-sheen-{mode})"/>
-  </g>
-  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="7" stroke="{t["border_hi"]}" stroke-width="1"/>
+  <text x="40" y="404" fill="#3a3a3a" font-family="{MONO}" font-size="10">synced {escape(synced)} · @{escape(username)}</text>
 
-{chr(10).join(legend_svgs)}
-
-  <text x="456" y="207" fill="{t["text_subtle"]}" font-family="{MONO_FONT}" font-size="9.5">EXCLUDES FORKS · WEIGHTED BY CODE BYTES</text>
+  <!-- 3D isometric skyline -->
+{chr(10).join(bars_svg)}
 </svg>
 """
 
@@ -335,23 +268,25 @@ def main() -> None:
     username = os.environ.get("GITHUB_USERNAME", "Neerad079").strip() or "Neerad079"
     token = os.environ.get("GITHUB_TOKEN", "").strip() or None
 
-    metrics: dict | None = None
+    total: int | None = None
+    days: list[tuple[date, int]] | None = None
+    total_label = "CONTRIBUTIONS · LAST 12 MONTHS"
+
     if token:
         try:
-            metrics = fetch_graphql(username, token)
+            total, days = fetch_graphql(username, token)
         except Exception as exc:
-            print(f"GraphQL fallback to REST due to: {exc}")
+            print(f"GraphQL failed ({exc}); falling back to public contributions HTML.")
 
-    if metrics is None:
-        metrics = fetch_rest(username)
+    if days is None:
+        total, days, has_exact_total = fetch_contributions_html(username)
+        if not has_exact_total:
+            total_label = "ACTIVE DAYS · LAST 12 MONTHS"
 
-    for mode, theme in THEMES.items():
-        svg = build_stats_svg(theme, mode, username, metrics)
-        out = ASSETS_DIR / f"stats-{mode}.svg"
-        out.write_text(svg, encoding="utf-8")
-        print(f"Wrote {out}")
-
-    print(f"Telemetry summary ({metrics['mode']}): {metrics}")
+    svg = build_skyline_svg(username, total, days, total_label)
+    out = ASSETS_DIR / "activity.svg"
+    out.write_text(svg, encoding="utf-8")
+    print(f"Wrote {out} ({out.stat().st_size} bytes, total={total}, days={len(days)})")
 
 
 if __name__ == "__main__":

@@ -1,54 +1,50 @@
-name: Update Profile Telemetry & Snake
+name: Profile activity skyline
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "30 20 * * *"
   workflow_dispatch:
   push:
     branches:
       - main
-    paths-ignore:
-      - "assets/github-snake-*.svg"
-      - "assets/stats-*.svg"
+    paths:
+      - scripts/generate_telemetry.py
+      - .github/workflows/update-profile.yml
 
 permissions:
   contents: write
 
+concurrency:
+  group: profile-activity
+  cancel-in-progress: true
+
 jobs:
-  update-assets:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate Contribution Snake SVGs
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            assets/github-snake-dark.svg?color_snake=#f9452d&color_dots=#14141c,#1d3d29,#2d6a4f,#63b868,#c7ff97
-            assets/github-snake-light.svg?color_snake=#f9452d&color_dots=#ebedf0,#d2f4c4,#9be9a8,#40c463,#216e39
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Generate Live Telemetry SVGs
+      - name: Generate 3D activity skyline
         env:
-          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
         run: python scripts/generate_telemetry.py
 
-      - name: Commit and push updated assets
+      - name: Commit and push updated skyline
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/github-snake-dark.svg assets/github-snake-light.svg assets/stats-dark.svg assets/stats-light.svg
+          git add assets/activity.svg
           if ! git diff --cached --quiet; then
-            git commit -m "chore(profile): refresh live telemetry & snake [skip ci]"
+            git commit -m "chore: refresh activity skyline [skip ci]"
             git push
           else
-            echo "No changes to profile telemetry assets."
+            echo "No changes to activity skyline."
           fi

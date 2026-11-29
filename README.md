@@ -1,101 +1,100 @@
 <div align="center">
 
-<!-- HERO BANNER -->
-<a href="https://neerad079.github.io/Portfolio/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-    <img src="./assets/hero-dark.svg" width="100%" alt="Neerad S Ramesh — Java & Spring Boot Developer" />
-  </picture>
-</a>
+<a href="https://neerad079.github.io/Portfolio/"><img src="./assets/hero.svg" width="100%" alt="Neerad S Ramesh, backend engineer. An exploded 3D view of a four-layer Spring architecture: controller, service, repository, database."/></a>
 
-<br />
-
-<!-- ACTION DOCK -->
-<p align="center">
-  <a href="https://neerad079.github.io/Portfolio/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-portfolio-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-portfolio-light.svg" /><img src="./assets/btn-portfolio-dark.svg" height="40" alt="Portfolio" /></picture></a>&nbsp;<a href="https://hireiq.neerad.tech/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-hireiq-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-hireiq-light.svg" /><img src="./assets/btn-hireiq-dark.svg" height="40" alt="HireIQ Live" /></picture></a>&nbsp;<a href="https://neerad079.github.io/Portfolio/Neerad_Resume_Full_Stack.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-resume-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-resume-light.svg" /><img src="./assets/btn-resume-dark.svg" height="40" alt="Resume PDF" /></picture></a>&nbsp;<a href="mailto:neeradsramesh@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-email-light.svg" /><img src="./assets/btn-email-dark.svg" height="40" alt="Email Me" /></picture></a>
+<p>
+  <a href="https://neerad079.github.io/Portfolio/"><img src="./assets/link-portfolio.svg" height="36" alt="PORTFOLIO"/></a>&nbsp;<a href="https://hireiq.neerad.tech/"><img src="./assets/link-hireiq.svg" height="36" alt="HIREIQ"/></a>&nbsp;<a href="https://neerad079.github.io/Portfolio/Neerad_Resume_Full_Stack.pdf"><img src="./assets/link-resume.svg" height="36" alt="RESUME"/></a>&nbsp;<a href="mailto:neeradsramesh@gmail.com"><img src="./assets/link-email.svg" height="36" alt="EMAIL"/></a>
 </p>
-
-<!-- SYSTEM SPECS & LIVE ARCHITECTURE FLOW -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/system-bento-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/system-bento-light.svg" />
-  <img src="./assets/system-bento-dark.svg" width="100%" alt="System Specs & Architecture Flow" />
-</picture>
 
 </div>
 
----
+<img src="./assets/h-about.svg" width="100%" alt="GET /v1/about"/>
 
-### ▸ Selected Engineering Work
+I build backend systems in **Java and Spring Boot**: REST APIs behind stateless **JWT / OAuth 2.0** security, a strict controller → service → repository split, and **JPA / Hibernate** over MySQL, with **Redis** where reads get hot. On the front end I use **React 19 + Vite**.
 
-<p align="center">
-  <a href="https://hireiq.neerad.tech/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-hireiq-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-hireiq-light.svg" /><img src="./assets/project-hireiq-dark.svg" width="49%" alt="HireIQ — AI Job Assistant" /></picture></a>&nbsp;<a href="https://neerad079.github.io/Portfolio/#projects"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-urbanheat-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-urbanheat-light.svg" /><img src="./assets/project-urbanheat-dark.svg" width="49%" alt="Urban Heat Mitigation AI" /></picture></a>
-</p>
+I'm a CS undergrad at **NIT Srinagar** (class of 2028), and I work on DSA one problem at a time.
 
-<p align="center">
-  <a href="https://github.com/Neerad079/student-portal"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-portal-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-portal-light.svg" /><img src="./assets/project-portal-dark.svg" width="49%" alt="Student Login Portal" /></picture></a>&nbsp;<a href="https://github.com/Neerad079/google-form-clone-backend"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-forms-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-forms-light.svg" /><img src="./assets/project-forms-dark.svg" width="49%" alt="Google Forms Clone Backend" /></picture></a>
-</p>
+<img src="./assets/about.svg" width="100%" alt="response.json: name Neerad S Ramesh; role Backend engineer, Java and Spring Boot; education B.Tech CSE, NIT Srinagar class of 2028; building secure REST APIs, full-stack apps, AI-powered tools; principles layered architecture, stateless auth, tests before trust; honors HackerRank Java 5-star, Razorpay AI BuildAthon 2026; status open to SWE internships."/>
 
-<p align="center">
-  <strong>Quick Links:</strong>
-  <a href="https://hireiq.neerad.tech/">HireIQ Live</a> · <a href="https://github.com/Neerad079/AI-Resume-Analyzer">HireIQ Source</a> &nbsp;|&nbsp;
-  <a href="https://neerad079.github.io/Portfolio/#projects">Urban Heat Case Study</a> &nbsp;|&nbsp;
-  <a href="https://github.com/Neerad079/student-portal">Student Portal Source</a> &nbsp;|&nbsp;
-  <a href="https://github.com/Neerad079/google-form-clone-backend">Forms Clone Source</a>
-</p>
+<img src="./assets/h-projects.svg" width="100%" alt="GET /v1/projects"/>
+
+<a href="https://hireiq.neerad.tech/"><img src="./assets/featured-hireiq.svg" width="100%" alt="HireIQ — AI job assistant built for Razorpay AI BuildAthon 2026. Pipeline: Resume and JD into Spring Boot API with JWT and OAuth2 into Nemotron prompt pipeline producing Fit Score, X-Y-Z Rewrites, and Interview Brief."/></a>
+
+<sub>HireIQ: <a href="https://hireiq.neerad.tech/">live app</a> · <a href="https://github.com/Neerad079/AI-Resume-Analyzer">source</a></sub>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Neerad079/student-portal"><img src="./assets/iso-portal.svg" width="84" align="left" alt=""/></a>
+      <h3><a href="https://github.com/Neerad079/student-portal">Student Login Portal</a></h3>
+      <sub><b>SPRING SECURITY · JWT · RBAC</b></sub>
+      <br clear="left"/>
+      <p>Admin and student login on a strict four-layer architecture. A custom <code>JwtAuthFilter</code> runs before Spring's username/password filter, passwords are hashed with BCrypt, and the project went through 40+ commits on feature branches.</p>
+      <code>Spring Boot</code> <code>Spring Security</code> <code>JWT</code> <code>Hibernate</code> <code>MySQL</code>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Neerad079/google-form-clone-backend"><img src="./assets/iso-forms.svg" width="84" align="left" alt=""/></a>
+      <h3><a href="https://github.com/Neerad079/google-form-clone-backend">Google Forms Clone</a></h3>
+      <sub><b>HIBERNATE · RELATIONAL DESIGN</b></sub>
+      <br clear="left"/>
+      <p>A survey engine on a normalized four-entity schema (forms, questions, users, responses) that handles any question type without schema changes. The transactional DAO layer rolls back on failure, and response analytics use HQL aggregation instead of full scans.</p>
+      <code>Java</code> <code>Hibernate ORM</code> <code>MySQL</code> <code>JDBC</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Neerad079/Employee-Management-System"><img src="./assets/iso-ems.svg" width="84" align="left" alt=""/></a>
+      <h3><a href="https://github.com/Neerad079/Employee-Management-System">Employee Management System</a></h3>
+      <sub><b>SPRING BOOT 4 · REST + THYMELEAF</b></sub>
+      <br clear="left"/>
+      <p>One service with two front ends: a JSON API at <code>/api/employee</code> and a server-rendered Thymeleaf UI. It uses Jakarta validation plus business rules (unique codes, Indian mobile format, no future joining dates), and a <code>@RestControllerAdvice</code> maps errors to 400 / 404 / 409.</p>
+      <code>Java 21</code> <code>Spring Boot 4</code> <code>JPA</code> <code>MySQL</code> <code>Thymeleaf</code>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Neerad079/spring-boot-redis-cache"><img src="./assets/iso-cache.svg" width="84" align="left" alt=""/></a>
+      <h3><a href="https://github.com/Neerad079/spring-boot-redis-cache">Spring Boot Redis Cache</a></h3>
+      <sub><b>CACHING · CACHE-ASIDE</b></sub>
+      <br clear="left"/>
+      <p>A cache-aside reference: the first request for a city reads MySQL and writes Redis with a TTL, and every repeat request is served from Redis until the entry expires.</p>
+      <code>Spring Boot</code> <code>Redis</code> <code>MySQL</code>
+    </td>
+  </tr>
+</table>
 
 <details>
-<summary><strong>▸ Explore More Engineering Labs (6 Repositories)</strong></summary>
-<br />
+<summary><b>More labs</b></summary>
 
-| Repository | Focus &amp; Architecture | Core Stack |
-| :--- | :--- | :--- |
-| [**Employee-Management-System**](https://github.com/Neerad079/Employee-Management-System) | Dual-surface enterprise app exposing RESTful APIs (`/api/employee`) alongside a Thymeleaf server-side UI | `Spring Boot` · `JPA` · `MySQL` · `Thymeleaf` |
-| [**spring-boot-redis-cache**](https://github.com/Neerad079/spring-boot-redis-cache) | Cache-Aside (lazy loading) weather lookup engine reducing primary DB reads with Redis TTL caching | `Spring Boot` · `Redis` · `MySQL` |
-| [**springboot-docker-mysql**](https://github.com/Neerad079/springboot-docker-mysql) | Containerized Spring Boot 4 / Java 21 REST service orchestrated with MySQL 8.4 via Docker Compose | `Java 21` · `Spring Boot 4` · `Docker` · `MySQL` |
-| [**Inspect-iq**](https://github.com/Neerad079/Inspect-iq) | SmartInspect AI backend service featuring stateless JWT authentication, multi-role RBAC &amp; Docker setup | `Java` · `Spring Security` · `JWT` · `Docker` |
-| [**GithubActions**](https://github.com/Neerad079/GithubActions) | Automated CI/CD workflow pipelines running Maven builds, automated tests &amp; container packaging | `GitHub Actions` · `Maven` · `Docker` |
-| [**neetcode-submissions**](https://github.com/Neerad079/neetcode-submissions) | Structured Java solutions sharpening data structures, graph algorithms &amp; dynamic programming | `Java` · `DSA` · `Algorithms` |
+| Repository | What it explores |
+| :--- | :--- |
+| [**springboot-docker-mysql**](https://github.com/Neerad079/springboot-docker-mysql) | Spring Boot 4 / Java 21 + MySQL 8.4 fully containerized with Docker Compose. |
+| [**Inspect-iq**](https://github.com/Neerad079/Inspect-iq) | SmartInspect AI backend: JWT login, admin / inspector roles, Dockerized. |
+| [**GithubActions**](https://github.com/Neerad079/GithubActions) | CI pipeline: Maven build, tests and Docker packaging on every push. |
+| [**Spring-Security**](https://github.com/Neerad079/Spring-Security) | Spring Security filter chain and auth experiments. |
+| [**OAuth2**](https://github.com/Neerad079/OAuth2) | OAuth 2.0 social login with Spring. |
+| [**neetcode-submissions**](https://github.com/Neerad079/neetcode-submissions) | Java solutions to the NeetCode problem set. |
 
 </details>
 
----
+<img src="./assets/h-stack.svg" width="100%" alt="GET /v1/stack"/>
 
-### ▸ Architectural Stack
+<img src="./assets/stack.svg" width="100%" alt="Maven dependency tree: java 21, spring-boot, spring-security, jwt, oauth2, spring-data-jpa, hibernate, mysql 8, redis, react 19, vite, thymeleaf, junit 5, mockito, docker, github-actions, maven, git."/>
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
-    <img src="./assets/stack-dark.svg" width="100%" alt="Architectural Tech Stack" />
-  </picture>
-</div>
+<img src="./assets/h-activity.svg" width="100%" alt="GET /v1/activity"/>
 
----
+<img src="./assets/activity.svg" width="100%" alt="3D isometric skyline of GitHub contributions over the last 12 months"/>
 
-### ▸ Live Telemetry &amp; Contributions
+<sub>Rendered from my real contribution calendar and rebuilt daily by a GitHub Action.</sub>
+
+<img src="./assets/h-contact.svg" width="100%" alt="POST /v1/contact"/>
 
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/github-snake-light.svg" />
-    <img src="./assets/github-snake-dark.svg" width="100%" alt="Contribution Graph Snake Animation" />
-  </picture>
-  <br /><br />
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg" />
-    <img src="./assets/stats-dark.svg" width="100%" alt="Live GitHub Telemetry & Language Distribution" />
-  </picture>
-</div>
 
----
+**Hiring for a backend or full-stack internship, or building something on the JVM? My inbox is open.**
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
-    <img src="./assets/footer-dark.svg" width="100%" alt="Engineered by Neerad S Ramesh" />
-  </picture>
+<p>
+  <a href="https://neerad079.github.io/Portfolio/"><img src="./assets/link-portfolio.svg" height="36" alt="PORTFOLIO"/></a>&nbsp;<a href="https://hireiq.neerad.tech/"><img src="./assets/link-hireiq.svg" height="36" alt="HIREIQ"/></a>&nbsp;<a href="https://neerad079.github.io/Portfolio/Neerad_Resume_Full_Stack.pdf"><img src="./assets/link-resume.svg" height="36" alt="RESUME"/></a>&nbsp;<a href="mailto:neeradsramesh@gmail.com"><img src="./assets/link-email.svg" height="36" alt="EMAIL"/></a>
+</p>
+
+<img src="./assets/footer.svg" width="100%" alt="HTTP/1.1 200 OK · Connection: close · © 2026 Neerad S Ramesh"/>
+
 </div>
