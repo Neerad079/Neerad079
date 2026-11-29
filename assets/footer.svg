@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="88" viewBox="0 0 1200 88" fill="none" role="img" aria-label="HTTP/1.1 200 OK — Connection close — Neerad S Ramesh">
 <title>HTTP/1.1 200 OK — Connection close — Neerad S Ramesh</title>
   <rect x=".5" y=".5" width="1199" height="87" rx="14" fill="#000000" stroke="#1f1f1f"/>
-  <text x="28" y="50" fill="#5e5e5e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">HTTP/1.1 200 OK · Connection: close</text>
+  <text x="28" y="50" fill="#68655e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">HTTP/1.1 200 OK · Connection: close</text>
   <line x1="420" y1="44" x2="780" y2="44" stroke="#262626" stroke-width="1"/>
-  <circle cx="420" cy="44" r="2" fill="#ffffff" opacity="0">
+  <circle cx="420" cy="44" r="2.2" fill="#fcb700" opacity="0">
     <animate attributeName="cx" values="420;780" dur="6s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="6s" repeatCount="indefinite"/>
   </circle>
-  <text x="1172" y="50" text-anchor="end" fill="#5e5e5e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">© 2026 Neerad S Ramesh</text>
+  <text x="1172" y="50" text-anchor="end" fill="#68655e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">© 2026 Neerad S Ramesh</text>
 </svg>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch GitHub contribution calendar and render monochrome 3D isometric skyline (assets/activity.svg)."""
+"""Fetch GitHub contribution calendar and render Obsidian & Brushed Gold (#fcb700) 3D skyline (assets/activity.svg)."""
 
 from __future__ import annotations
 
@@ -13,9 +13,15 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "assets"
+DIGITS_JSON = Path(__file__).resolve().parent / "garamond_digits.json"
 
-SANS = "'Helvetica Neue', Helvetica, Inter, 'Segoe UI', Arial, sans-serif"
+SERIF_BODY = "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif"
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+
+GOLD = "#fcb700"
+IVORY = "#edeae2"
+MUTED = "#68655e"
+GUTTER = "#383632"
 
 LEVEL_MAP = {
     "NONE": 0,
@@ -25,14 +31,38 @@ LEVEL_MAP = {
     "FOURTH_QUARTILE": 4,
 }
 
-TOP_COLORS = ["#151515", "#3a3a3a", "#6e6e6e", "#b0b0b0", "#f2f2f2"]
+TOP_COLORS = ["#141414", "#3b2f10", "#75590c", "#b88706", "#fcb700"]
 HEIGHTS = [2.0, 14.0, 26.0, 40.0, 56.0]
 
 
-def shade_grey(hex_color: str, factor: float) -> str:
-    v = int(hex_color[1:3], 16)
-    nv = max(0, min(255, round(v * factor)))
-    return f"#{nv:02x}{nv:02x}{nv:02x}"
+def shade_rgb(hex_color: str, factor: float) -> str:
+    r = max(0, min(255, round(int(hex_color[1:3], 16) * factor)))
+    g = max(0, min(255, round(int(hex_color[3:5], 16) * factor)))
+    b = max(0, min(255, round(int(hex_color[5:7], 16) * factor)))
+    return f"#{r:02x}{g:02x}{b:02x}"
+
+
+def render_garamond_number(num_str: str, x: float, baseline_y: float, size_px: float, fill: str = GOLD) -> str:
+    if not DIGITS_JSON.exists():
+        return (
+            f'<text x="{x}" y="{baseline_y}" fill="{fill}" font-family="{SERIF_BODY}" '
+            f'font-size="{size_px}" font-weight="400">{escape(num_str)}</text>'
+        )
+    digits = json.loads(DIGITS_JSON.read_text(encoding="utf-8"))
+    scale = size_px / 1000.0
+    cur_x = x
+    paths: list[str] = []
+    for ch in num_str:
+        info = digits.get(ch)
+        if not info:
+            continue
+        if info["d"]:
+            paths.append(
+                f'<g transform="translate({cur_x:.2f},{baseline_y:.2f}) scale({scale:.5f})">'
+                f'<path d="{info["d"]}" fill="{fill}" fill-rule="nonzero"/></g>'
+            )
+        cur_x += info["adv"] * scale
+    return "\n  ".join(paths)
 
 
 def fetch_graphql(username: str, token: str) -> tuple[int, list[tuple[date, int]]]:
@@ -58,7 +88,7 @@ def fetch_graphql(username: str, token: str) -> tuple[int, list[tuple[date, int]
         "https://api.github.com/graphql",
         data=json.dumps({"query": query, "variables": {"login": username}}).encode("utf-8"),
         headers={
-            "User-Agent": "Neerad079-Skyline/2.0",
+            "User-Agent": "Neerad079-Skyline/3.0",
             "Accept": "application/vnd.github+json",
             "Authorization": f"Bearer {token}",
         },
@@ -146,14 +176,12 @@ def build_skyline_svg(username: str, total: int, days: list[tuple[date, int]], t
     active_days, longest_streak, current_streak = compute_stats(days_sorted)
 
     first_d = days_sorted[0][0]
-    # Sunday = 0
     first_sunday = first_d - timedelta(days=(first_d.weekday() + 1) % 7)
 
     ux, uy = 14.4, 4.2
     vx, vy = -9.2, 7.6
     fill_frac = 0.82
 
-    # Compute raw coordinates first to verify/adjust clamp within x:[300..1185], y:[20..425]
     raw_items: list[tuple[int, int, int]] = []
     for d_obj, lvl in days_sorted:
         week_idx = (d_obj - first_sunday).days // 7
@@ -163,7 +191,6 @@ def build_skyline_svg(username: str, total: int, days: list[tuple[date, int]], t
     max_w = max(item[0] for item in raw_items)
     ox, oy = 380.0, 110.0
 
-    # Ensure rightmost point <= 1185 and leftmost >= 300
     rightmost = ox + (max_w + fill_frac) * ux
     if rightmost > 1185.0:
         ox -= (rightmost - 1185.0)
@@ -171,7 +198,6 @@ def build_skyline_svg(username: str, total: int, days: list[tuple[date, int]], t
     if leftmost < 300.0:
         ox += (300.0 - leftmost)
 
-    # Ensure highest top >= 20 and lowest bottom <= 425
     topmost = oy - max(HEIGHTS)
     if topmost < 20.0:
         oy += (20.0 - topmost)
@@ -179,7 +205,6 @@ def build_skyline_svg(username: str, total: int, days: list[tuple[date, int]], t
     if bottommost > 425.0:
         oy -= (bottommost - 425.0)
 
-    # Back-to-front painter order: sort by (w + d, d) ascending
     raw_items.sort(key=lambda item: (item[0] + item[1], item[1]))
 
     bars_svg: list[str] = []
@@ -204,13 +229,12 @@ def build_skyline_svg(username: str, total: int, days: list[tuple[date, int]], t
         t2 = (p2[0], p2[1] - bh)
         t3 = (p3[0], p3[1] - bh)
 
-        front_col = shade_grey(top_col, 0.62)
-        right_col = shade_grey(top_col, 0.42)
+        front_col = shade_rgb(top_col, 0.62)
+        right_col = shade_rgb(top_col, 0.42)
 
         delay = max(0.01, min(0.85, round(0.6 * week_idx / denom_w, 3)))
         kt = f"0;{delay};1"
 
-        # Final and flat (h=0) polygons
         final_front = pts_str([p3, p2, t2, t3])
         flat_front = pts_str([p3, p2, p2, p3])
 
@@ -237,25 +261,26 @@ def build_skyline_svg(username: str, total: int, days: list[tuple[date, int]], t
         )
 
     synced = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    total_svg = render_garamond_number(str(total), 40.0, 140.0, 74.0, fill=GOLD)
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" role="img" aria-label="3D isometric contribution skyline for {escape(username)}: {total} contributions in the last 12 months">
   <title>3D isometric contribution skyline for {escape(username)}</title>
   <rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="16" fill="#000000" stroke="#1f1f1f"/>
 
   <!-- Left telemetry column -->
-  <text x="40" y="60" fill="#5e5e5e" font-family="{MONO}" font-size="11" letter-spacing="2.5">{escape(total_label)}</text>
-  <text x="40" y="140" fill="#f5f5f5" font-family="{SANS}" font-size="64" font-weight="200">{total}</text>
+  <text x="40" y="60" fill="{MUTED}" font-family="{MONO}" font-size="11" letter-spacing="2.5">{escape(total_label)}</text>
+  {total_svg}
 
-  <text x="40" y="200" fill="#5e5e5e" font-family="{MONO}" font-size="10.5" letter-spacing="2">LONGEST STREAK</text>
-  <text x="40" y="224" fill="#ededed" font-family="{SANS}" font-size="22" font-weight="300">{longest_streak} days</text>
+  <text x="40" y="200" fill="{MUTED}" font-family="{MONO}" font-size="10.5" letter-spacing="2">LONGEST STREAK</text>
+  <text x="40" y="226" fill="{IVORY}" font-family="{SERIF_BODY}" font-size="22">{longest_streak} days</text>
 
-  <text x="40" y="252" fill="#5e5e5e" font-family="{MONO}" font-size="10.5" letter-spacing="2">CURRENT STREAK</text>
-  <text x="40" y="276" fill="#ededed" font-family="{SANS}" font-size="22" font-weight="300">{current_streak} days</text>
+  <text x="40" y="256" fill="{MUTED}" font-family="{MONO}" font-size="10.5" letter-spacing="2">CURRENT STREAK</text>
+  <text x="40" y="282" fill="{IVORY}" font-family="{SERIF_BODY}" font-size="22">{current_streak} days</text>
 
-  <text x="40" y="304" fill="#5e5e5e" font-family="{MONO}" font-size="10.5" letter-spacing="2">ACTIVE DAYS</text>
-  <text x="40" y="328" fill="#ededed" font-family="{SANS}" font-size="22" font-weight="300">{active_days} days</text>
+  <text x="40" y="312" fill="{MUTED}" font-family="{MONO}" font-size="10.5" letter-spacing="2">ACTIVE DAYS</text>
+  <text x="40" y="338" fill="{IVORY}" font-family="{SERIF_BODY}" font-size="22">{active_days} days</text>
 
-  <text x="40" y="404" fill="#3a3a3a" font-family="{MONO}" font-size="10">synced {escape(synced)} · @{escape(username)}</text>
+  <text x="40" y="404" fill="{GUTTER}" font-family="{MONO}" font-size="10">synced {escape(synced)} · @{escape(username)}</text>
 
   <!-- 3D isometric skyline -->
 {chr(10).join(bars_svg)}
