@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="218" viewBox="0 0 432 218" fill="none" role="img">
+  <rect x="1" y="1" width="430" height="216" rx="14" fill="#0e0e13" stroke="#22222e" stroke-width="1.4"/>
+  <rect x="18" y="1" width="396" height="3" rx="1.5" fill="#f9452d" opacity="0.85"/>
+
+  <!-- Header Tag + Action -->
+  <circle cx="28" cy="28" r="4" fill="#f9452d">
+    <animate attributeName="opacity" values="1;0.45;1" dur="2.8s" repeatCount="indefinite"/>
+  </circle>
+  <text x="40" y="32" fill="#f9452d" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">03 // 4-LAYER SECURITY</text>
+  <text x="410" y="32" text-anchor="end" fill="#8b929e" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700">SOURCE ↗</text>
+
+  <!-- Title & Description -->
+  <text x="22" y="66" fill="#ffffff" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700">Student Login Portal</text>
+  <text x="22" y="92" fill="#d1d5db" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5">Multi-role identity portal isolating HTTP, service,</text>
+  <text x="22" y="111" fill="#d1d5db" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.5">and persistence layers with stateless JWT &amp; RBAC.</text>
+
+  <!-- Metrics -->
+  <rect x="22" y="132" width="89" height="24" rx="6" fill="#14141c" stroke="#323244" stroke-width="1"/>
+  <text x="66.5" y="148" text-anchor="middle" fill="#ffffff" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700">40+ Commits</text>
+  <rect x="119" y="132" width="115" height="24" rx="6" fill="#14141c" stroke="#323244" stroke-width="1"/>
+  <text x="176.5" y="148" text-anchor="middle" fill="#ffffff" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700">Admin / Student</text>
+  <rect x="242" y="132" width="96" height="24" rx="6" fill="#14141c" stroke="#323244" stroke-width="1"/>
+  <text x="290.0" y="148" text-anchor="middle" fill="#ffffff" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700">BCrypt + JWT</text>
+
+  <!-- Tech Stack Chips -->
+  <rect x="22" y="172" width="107" height="22" rx="11" fill="#181822" stroke="#22222e" stroke-width="1"/>
+  <text x="75.5" y="186.5" text-anchor="middle" fill="#8b929e" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">Spring Security</text>
+  <rect x="135" y="172" width="52" height="22" rx="11" fill="#181822" stroke="#22222e" stroke-width="1"/>
+  <text x="161.0" y="186.5" text-anchor="middle" fill="#8b929e" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">JWT</text>
+  <rect x="193" y="172" width="52" height="22" rx="11" fill="#181822" stroke="#22222e" stroke-width="1"/>
+  <text x="219.0" y="186.5" text-anchor="middle" fill="#8b929e" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">RBAC</text>
+  <rect x="251" y="172" width="70" height="22" rx="11" fill="#181822" stroke="#22222e" stroke-width="1"/>
+  <text x="286.0" y="186.5" text-anchor="middle" fill="#8b929e" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">Hibernate</text>
+  <rect x="327" y="172" width="52" height="22" rx="11" fill="#181822" stroke="#22222e" stroke-width="1"/>
+  <text x="353.0" y="186.5" text-anchor="middle" fill="#8b929e" font-family="'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10">MySQL</text>
+</svg>
