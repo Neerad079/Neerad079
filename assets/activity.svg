@@ -17,7 +17,7 @@
   <text x="40" y="312" fill="#68655e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" letter-spacing="2">ACTIVE DAYS</text>
   <text x="40" y="338" fill="#edeae2" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="22">67 days</text>
 
-  <text x="40" y="404" fill="#383632" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">synced 2026-11-30 · @Neerad079</text>
+  <text x="40" y="404" fill="#383632" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">synced 2026-12-01 · @Neerad079</text>
 
   <!-- 3D isometric skyline -->
   <polygon points="380.0,110.0 391.8,113.4 384.3,119.7 372.5,116.2" fill="#141414"/>
@@ -508,6 +508,7 @@
   <polygon points="1048.8,346.2 1060.6,349.6 1053.1,355.9 1041.3,352.4" fill="#141414"/>
   <polygon points="1025.2,349.6 1037.0,353.0 1029.5,359.3 1017.7,355.8" fill="#141414"/>
   <polygon points="1001.6,353.0 1013.4,356.4 1005.9,362.7 994.1,359.2" fill="#141414"/>
+  <polygon points="1110.4,343.6 1122.2,347.0 1114.7,353.3 1102.9,349.8" fill="#141414"/>
   <polygon points="1086.8,347.0 1098.6,350.4 1091.1,356.7 1079.3,353.2" fill="#141414"/>
   <polygon points="1063.2,350.4 1075.0,353.8 1067.5,360.1 1055.7,356.6" fill="#141414"/>
   <polygon points="1039.6,353.8 1051.4,357.2 1043.9,363.5 1032.1,360.0" fill="#141414"/>
