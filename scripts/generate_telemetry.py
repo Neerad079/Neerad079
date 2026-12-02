@@ -131,9 +131,15 @@ def fetch_contributions_html(username: str) -> tuple[int, list[tuple[date, int]]
     if not days:
         raise RuntimeError("Failed to parse contribution calendar days from GitHub HTML.")
 
+    # Per-day tooltips ("5 contributions on March 3rd.") include private
+    # contributions when "Private contributions" is enabled on the profile.
+    counts = [int(n.replace(",", "")) for n in re.findall(r"([\d,]+)\s+contributions?\s+on\s", html)]
     m_total = re.search(r"([\d,]+)\s+contributions\s+in the last year", html)
     if m_total:
         total = int(m_total.group(1).replace(",", ""))
+        has_exact_total = True
+    elif counts:
+        total = sum(counts)
         has_exact_total = True
     else:
         total = sum(1 for _, lvl in days if lvl > 0)
@@ -297,16 +303,22 @@ def main() -> None:
     days: list[tuple[date, int]] | None = None
     total_label = "CONTRIBUTIONS · LAST 12 MONTHS"
 
-    if token:
-        try:
-            total, days = fetch_graphql(username, token)
-        except Exception as exc:
-            print(f"GraphQL failed ({exc}); falling back to public contributions HTML.")
-
-    if days is None:
+    # Public profile calendar first: the Actions GITHUB_TOKEN only sees public
+    # contributions via GraphQL, so it undercounts when private ones are shown.
+    try:
         total, days, has_exact_total = fetch_contributions_html(username)
         if not has_exact_total:
+            if token:
+                raise RuntimeError("no exact total in HTML")
             total_label = "ACTIVE DAYS · LAST 12 MONTHS"
+    except Exception as exc:
+        print(f"HTML calendar failed ({exc}); falling back to GraphQL.")
+        days = None
+
+    if days is None:
+        if not token:
+            raise RuntimeError("No contribution data source available.")
+        total, days = fetch_graphql(username, token)
 
     svg = build_skyline_svg(username, total, days, total_label)
     out = ASSETS_DIR / "activity.svg"

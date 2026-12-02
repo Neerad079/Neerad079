@@ -2,7 +2,7 @@ name: Profile activity skyline
 
 on:
   schedule:
-    - cron: "30 20 * * *"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
   push:
     branches:
