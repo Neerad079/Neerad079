@@ -36,7 +36,7 @@
   <rect x="413" y="230" width="48" height="24" rx="6" fill="#0e0e0e" stroke="#2a2824"/>
   <text x="437.0" y="245.5" text-anchor="middle" fill="#edeae2" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5">Maven</text>
 
-  <text x="42" y="286" fill="#68655e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5">github.com/Neerad079/Employee-Management-System ↗</text>
+  <text x="42" y="286" fill="#68655e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5">github.com/Neerad079/orbit ↗</text>
 
   <!-- Right 3D Isometric Scene -->
   <path d="M 812 72 L 870 110" stroke="#383838" stroke-dasharray="3 4" stroke-width="1.2"/>

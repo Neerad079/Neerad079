@@ -33,8 +33,8 @@ I'm a CS undergrad at **NIT Srinagar** (class of 2028), and I work on DSA one pr
 
 <br/><br/>
 
-<a href="https://github.com/Neerad079/Employee-Management-System"><img src="./assets/project-ems.svg" width="100%" alt="Employee Management System — Enterprise Java 21 and Spring Boot 4 service exposing both a REST API and Thymeleaf UI with Jakarta validation and centralized exception handling."/></a>
-<sub>Employee Management System: <a href="https://github.com/Neerad079/Employee-Management-System">source</a></sub>
+<a href="https://github.com/Neerad079/orbit"><img src="./assets/project-ems.svg" width="100%" alt="Orbit, employee lifecycle portal — Enterprise Java 21 and Spring Boot 4 service exposing both a REST API and Thymeleaf UI with Jakarta validation and centralized exception handling."/></a>
+<sub>Orbit (employee lifecycle portal): <a href="https://github.com/Neerad079/orbit">source</a></sub>
 
 <br/><br/>
 
