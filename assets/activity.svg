@@ -12,12 +12,12 @@
   <text x="40" y="226" fill="#edeae2" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="22">13 days</text>
 
   <text x="40" y="256" fill="#68655e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" letter-spacing="2">CURRENT STREAK</text>
-  <text x="40" y="282" fill="#edeae2" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="22">13 days</text>
+  <text x="40" y="282" fill="#edeae2" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="22">0 days</text>
 
   <text x="40" y="312" fill="#68655e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" letter-spacing="2">ACTIVE DAYS</text>
   <text x="40" y="338" fill="#edeae2" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="22">185 days</text>
 
-  <text x="40" y="404" fill="#383632" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">synced 2026-12-11 · @Neerad079</text>
+  <text x="40" y="404" fill="#383632" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">synced 2026-12-12 · @Neerad079</text>
 
   <!-- 3D isometric skyline -->
   <polygon points="380.0,110.0 391.8,113.4 384.3,119.7 372.5,116.2" fill="#141414"/>
@@ -760,4 +760,5 @@
   <polygon points="1051.7,376.0 1063.5,379.5 1063.5,339.5 1051.7,336.0" fill="#725404"><animate attributeName="points" values="1051.7,376.0 1063.5,379.5 1063.5,379.5 1051.7,376.0;1051.7,376.0 1063.5,379.5 1063.5,379.5 1051.7,376.0;1051.7,376.0 1063.5,379.5 1063.5,339.5 1051.7,336.0" keyTimes="0;0.588;1" dur="2.4s" fill="freeze" begin="0s"/></polygon>
   <polygon points="1071.0,373.2 1063.5,379.5 1063.5,339.5 1071.0,333.2" fill="#4d3903"><animate attributeName="points" values="1071.0,373.2 1063.5,379.5 1063.5,379.5 1071.0,373.2;1071.0,373.2 1063.5,379.5 1063.5,379.5 1071.0,373.2;1071.0,373.2 1063.5,379.5 1063.5,339.5 1071.0,333.2" keyTimes="0;0.588;1" dur="2.4s" fill="freeze" begin="0s"/></polygon>
   <polygon points="1059.2,329.8 1071.0,333.2 1063.5,339.5 1051.7,336.0" fill="#b88706"><animate attributeName="points" values="1059.2,369.8 1071.0,373.2 1063.5,379.5 1051.7,376.0;1059.2,369.8 1071.0,373.2 1063.5,379.5 1051.7,376.0;1059.2,329.8 1071.0,333.2 1063.5,339.5 1051.7,336.0" keyTimes="0;0.588;1" dur="2.4s" fill="freeze" begin="0s"/></polygon>
+  <polygon points="1073.6,374.0 1085.4,377.4 1077.9,383.7 1066.1,380.2" fill="#141414"/>
 </svg>
