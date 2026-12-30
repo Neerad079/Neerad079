@@ -17,7 +17,7 @@
   <text x="40" y="312" fill="#68655e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" letter-spacing="2">ACTIVE DAYS</text>
   <text x="40" y="338" fill="#edeae2" font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" font-size="22">184 days</text>
 
-  <text x="40" y="404" fill="#383632" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">synced 2026-12-29 · @Neerad079</text>
+  <text x="40" y="404" fill="#383632" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">synced 2026-12-30 · @Neerad079</text>
 
   <!-- 3D isometric skyline -->
   <polygon points="372.5,116.2 384.3,119.7 384.3,105.7 372.5,102.2" fill="#251d0a"><animate attributeName="points" values="372.5,116.2 384.3,119.7 384.3,119.7 372.5,116.2;372.5,116.2 384.3,119.7 384.3,119.7 372.5,116.2;372.5,116.2 384.3,119.7 384.3,105.7 372.5,102.2" keyTimes="0;0.01;1" dur="2.4s" fill="freeze" begin="0s"/></polygon>
@@ -743,6 +743,7 @@
   <polygon points="1008.5,363.4 1020.3,366.9 1020.3,326.9 1008.5,323.4" fill="#725404"><animate attributeName="points" values="1008.5,363.4 1020.3,366.9 1020.3,366.9 1008.5,363.4;1008.5,363.4 1020.3,366.9 1020.3,366.9 1008.5,363.4;1008.5,363.4 1020.3,366.9 1020.3,326.9 1008.5,323.4" keyTimes="0;0.554;1" dur="2.4s" fill="freeze" begin="0s"/></polygon>
   <polygon points="1027.8,360.6 1020.3,366.9 1020.3,326.9 1027.8,320.6" fill="#4d3903"><animate attributeName="points" values="1027.8,360.6 1020.3,366.9 1020.3,366.9 1027.8,360.6;1027.8,360.6 1020.3,366.9 1020.3,366.9 1027.8,360.6;1027.8,360.6 1020.3,366.9 1020.3,326.9 1027.8,320.6" keyTimes="0;0.554;1" dur="2.4s" fill="freeze" begin="0s"/></polygon>
   <polygon points="1016.0,317.2 1027.8,320.6 1020.3,326.9 1008.5,323.4" fill="#b88706"><animate attributeName="points" values="1016.0,357.2 1027.8,360.6 1020.3,366.9 1008.5,363.4;1016.0,357.2 1027.8,360.6 1020.3,366.9 1008.5,363.4;1016.0,317.2 1027.8,320.6 1020.3,326.9 1008.5,323.4" keyTimes="0;0.554;1" dur="2.4s" fill="freeze" begin="0s"/></polygon>
+  <polygon points="1101.2,351.2 1113.0,354.6 1105.5,360.9 1093.7,357.4" fill="#141414"/>
   <polygon points="1077.6,354.6 1089.4,358.0 1081.9,364.3 1070.1,360.8" fill="#141414"/>
   <polygon points="1046.5,364.2 1058.3,367.7 1058.3,327.7 1046.5,324.2" fill="#725404"><animate attributeName="points" values="1046.5,364.2 1058.3,367.7 1058.3,367.7 1046.5,364.2;1046.5,364.2 1058.3,367.7 1058.3,367.7 1046.5,364.2;1046.5,364.2 1058.3,367.7 1058.3,327.7 1046.5,324.2" keyTimes="0;0.577;1" dur="2.4s" fill="freeze" begin="0s"/></polygon>
   <polygon points="1065.8,361.4 1058.3,367.7 1058.3,327.7 1065.8,321.4" fill="#4d3903"><animate attributeName="points" values="1065.8,361.4 1058.3,367.7 1058.3,367.7 1065.8,361.4;1065.8,361.4 1058.3,367.7 1058.3,367.7 1065.8,361.4;1065.8,361.4 1058.3,367.7 1058.3,327.7 1065.8,321.4" keyTimes="0;0.577;1" dur="2.4s" fill="freeze" begin="0s"/></polygon>
